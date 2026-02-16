@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<div class="mb-4 d-flex justify-content-between align-items-center">
+    <div>
+        <a href="/Task/Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Task
+        </a>
+        <a href="/Task/Kanban" class="btn btn-outline">
+            <i class="fas fa-columns"></i> Kanban Board
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table" id="tasksTable">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Assignee</th>
+                        <th>Due Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tasksTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        AuthService.protectPage();
+
+        function loadTasks() {
+            const tasks = TaskService.getAllTasks();
+            const tbody = document.getElementById('tasksTableBody');
+
+            if (tasks.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No tasks found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = tasks.map(task => {
+                const assignee = task.assigneeId ? AuthService.getUserById(task.assigneeId) : null;
+                const statusClass = task.status === 'Done' ? 'success' : task.status === 'In Progress' ? 'warning' : 'info';
+                const isOverdue = task.dueDate && new Date(task.dueDate) < new Date() && task.status !== 'Done';
+
+                return `
+                    <tr>
+                        <td><strong>${task.title}</strong></td>
+                        <td><span class="badge badge-${statusClass}">${task.status}</span></td>
+                        <td><span class="badge priority-${task.priority.toLowerCase()}">${task.priority}</span></td>
+                        <td>
+                            ${assignee ? `
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="${assignee.avatar}" style="width: 24px; height: 24px; border-radius: 50%;">
+                                    <span>${assignee.firstName} ${assignee.lastName}</span>
+                                </div>
+                            ` : '<span class="text-muted">Unassigned</span>'}
+                        </td>
+                        <td>
+                            ${task.dueDate ? `
+                                <span class="${isOverdue ? 'text-danger' : ''}">
+                                    ${new Date(task.dueDate).toLocaleDateString()}
+                                    ${isOverdue ? '<i class="fas fa-exclamation-triangle"></i>' : ''}
+                                </span>
+                            ` : '<span class="text-muted">No due date</span>'}
+                        </td>
+                        <td>
+                            <a href="/Task/Edit?id=${task.id}" class="btn btn-sm btn-outline">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        loadTasks();
+    </script>
+}

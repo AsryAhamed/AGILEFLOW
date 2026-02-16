@@ -1,0 +1,134 @@
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Edit Project</h3>
+            </div>
+            <div class="card-body">
+                <form id="editProjectForm">
+                    <input type="hidden" id="projectId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Project Name</label>
+                        <input type="text" class="form-control" id="projectName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="projectDescription" rows="4" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-control form-select" id="projectStatus" required>
+                                    <option value="Planning">Planning</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Budget ($)</label>
+                                <input type="number" class="form-control" id="projectBudget" required min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="projectStartDate" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="projectEndDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="/Project/Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Project</button>
+                        <button type="button" class="btn btn-danger" onclick="deleteProject()">Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        AuthService.protectPage();
+
+        // Get project ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id');
+
+        if (!projectId) {
+            alert('Project not found');
+            window.location.href = '/Project/Index';
+        }
+
+        // Load project data
+        const project = ProjectService.getProjectById(projectId);
+        if (!project) {
+            alert('Project not found');
+            window.location.href = '/Project/Index';
+        }
+
+        // Fill form with project data
+        document.getElementById('projectId').value = project.id;
+        document.getElementById('projectName').value = project.name;
+        document.getElementById('projectDescription').value = project.description;
+        document.getElementById('projectStatus').value = project.status;
+        document.getElementById('projectBudget').value = project.budget;
+        document.getElementById('projectStartDate').value = project.startDate;
+        document.getElementById('projectEndDate').value = project.endDate;
+
+        // Handle form submission
+        document.getElementById('editProjectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const updates = {
+                name: document.getElementById('projectName').value,
+                description: document.getElementById('projectDescription').value,
+                status: document.getElementById('projectStatus').value,
+                budget: document.getElementById('projectBudget').value,
+                startDate: document.getElementById('projectStartDate').value,
+                endDate: document.getElementById('projectEndDate').value
+            };
+
+            const result = ProjectService.updateProject(projectId, updates);
+
+            if (result.success) {
+                alert('Project updated successfully!');
+                window.location.href = '/Project/Index';
+            } else {
+                alert('Error: ' + result.message);
+            }
+        });
+
+        function deleteProject() {
+            if (confirm('Are you sure you want to delete this project? This will also delete all associated sprints and tasks.')) {
+                const result = ProjectService.deleteProject(projectId);
+                if (result.success) {
+                    alert('Project deleted successfully!');
+                    window.location.href = '/Project/Index';
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            }
+        }
+    </script>
+}

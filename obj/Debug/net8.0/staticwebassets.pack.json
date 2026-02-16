@@ -1,0 +1,53 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\css\\main.css",
+      "PackagePath": "staticwebassets\\css\\main.css"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\authService.js",
+      "PackagePath": "staticwebassets\\js\\authService.js"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\dashboard.js",
+      "PackagePath": "staticwebassets\\js\\dashboard.js"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\kanban.js",
+      "PackagePath": "staticwebassets\\js\\kanban.js"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\projectService.js",
+      "PackagePath": "staticwebassets\\js\\projectService.js"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\sprintService.js",
+      "PackagePath": "staticwebassets\\js\\sprintService.js"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\storageService.js",
+      "PackagePath": "staticwebassets\\js\\storageService.js"
+    },
+    {
+      "Id": "C:\\Users\\asus\\Desktop\\CV-Project\\New folder\\AgileFlow\\wwwroot\\js\\taskService.js",
+      "PackagePath": "staticwebassets\\js\\taskService.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.AgileFlow.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.AgileFlow.props",
+      "PackagePath": "build\\AgileFlow.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.AgileFlow.props",
+      "PackagePath": "buildMultiTargeting\\AgileFlow.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.AgileFlow.props",
+      "PackagePath": "buildTransitive\\AgileFlow.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

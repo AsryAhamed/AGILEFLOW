@@ -1,0 +1,307 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Admin Dashboard -->
+<div id="adminDashboard" class="d-none">
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Total Projects</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-folder"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="totalProjects">0</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 12% from last month
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card success">
+                <div class="stat-header">
+                    <span class="stat-label">Total Users</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="totalUsers">0</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 3 new this week
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card warning">
+                <div class="stat-header">
+                    <span class="stat-label">Total Tasks</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 8 new today
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card info">
+                <div class="stat-header">
+                    <span class="stat-label">Active Sprints</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="activeSprints">0</div>
+                <div class="stat-change">
+                    <i class="fas fa-minus"></i> No change
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Projects by Status</h3>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="projectStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Task Distribution</h3>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="taskDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Projects</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                    <th>Start Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentProjectsBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Project Manager Dashboard -->
+<div id="managerDashboard" class="d-none">
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">My Projects</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="myProjects">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card success">
+                <div class="stat-header">
+                    <span class="stat-label">Active Sprints</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="activeSprints">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card warning">
+                <div class="stat-header">
+                    <span class="stat-label">Total Tasks</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="totalTasks">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card info">
+                <div class="stat-header">
+                    <span class="stat-label">Completion Rate</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="completionRate">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Sprint Progress</h3>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="sprintProgressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Project Timeline</h3>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="projectTimelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Team Member Dashboard -->
+<div id="teamMemberDashboard" class="d-none">
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">My Tasks</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="myTasks">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card info">
+                <div class="stat-header">
+                    <span class="stat-label">To Do</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-circle-dot"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="todoTasks">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card warning">
+                <div class="stat-header">
+                    <span class="stat-label">In Progress</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-spinner"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="inProgressTasks">0</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card danger">
+                <div class="stat-header">
+                    <span class="stat-label">Overdue</span>
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="overdueTasks">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Task Status</h3>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="taskStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Priority Distribution</h3>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Tasks</h3>
+                </div>
+                <div class="card-body">
+                    <div id="recentTasksList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js"></script>
+    <script>
+        // Protect page and load dashboard
+        AuthService.protectPage();
+        
+        const user = AuthService.getCurrentUser();
+        
+        // Show appropriate dashboard based on role
+        if (user.role === 'Admin') {
+            document.getElementById('adminDashboard').classList.remove('d-none');
+        } else if (user.role === 'Project Manager') {
+            document.getElementById('managerDashboard').classList.remove('d-none');
+        } else if (user.role === 'Team Member') {
+            document.getElementById('teamMemberDashboard').classList.remove('d-none');
+        }
+        
+        // Initialize dashboard
+        DashboardService.init();
+    </script>
+}

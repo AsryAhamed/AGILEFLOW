@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Reports & Analytics";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Project Reports</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Select a report type to view analytics and insights.</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-primary" onclick="showProjectReport()">
+                        <i class="fas fa-folder"></i> Project Overview
+                    </button>
+                    <button class="btn btn-success" onclick="showSprintReport()">
+                        <i class="fas fa-running"></i> Sprint Analysis
+                    </button>
+                    <button class="btn btn-warning" onclick="showTaskReport()">
+                        <i class="fas fa-tasks"></i> Task Analytics
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="reportContainer">
+    <div class="col-12 text-center text-muted">
+        <p style="padding: 3rem;">Select a report type above to view analytics</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        AuthService.protectPage();
+
+        function showProjectReport() {
+            const projects = ProjectService.getAllProjects();
+            const container = document.getElementById('reportContainer');
+
+            let html = '<div class="col-md-6"><div class="card"><div class="card-header"><h4>Projects Overview</h4></div><div class="card-body"><ul class="list-group list-group-flush">';
+            
+            projects.forEach(project => {
+                const progress = ProjectService.calculateProgress(project.id);
+                html += `<li class="list-group-item"><strong>${project.name}</strong><br><small>Progress: ${progress}% | Status: ${project.status}</small></li>`;
+            });
+
+            html += '</ul></div></div></div>';
+            container.innerHTML = html;
+        }
+
+        function showSprintReport() {
+            const sprints = SprintService.getAllSprints();
+            const container = document.getElementById('reportContainer');
+
+            let html = '<div class="col-md-6"><div class="card"><div class="card-header"><h4>Sprint Analysis</h4></div><div class="card-body"><ul class="list-group list-group-flush">';
+            
+            sprints.forEach(sprint => {
+                const progress = SprintService.calculateProgress(sprint.id);
+                html += `<li class="list-group-item"><strong>${sprint.name}</strong><br><small>Progress: ${progress}% | Status: ${sprint.status}</small></li>`;
+            });
+
+            html += '</ul></div></div></div>';
+            container.innerHTML = html;
+        }
+
+        function showTaskReport() {
+            const stats = TaskService.getTaskStats();
+            const container = document.getElementById('reportContainer');
+
+            const html = `
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header"><h4>Task Statistics</h4></div>
+                        <div class="card-body">
+                            <p><strong>Total Tasks:</strong> ${stats.total}</p>
+                            <p><strong>To Do:</strong> ${stats.todo}</p>
+                            <p><strong>In Progress:</strong> ${stats.inProgress}</p>
+                            <p><strong>Done:</strong> ${stats.done}</p>
+                            <p><strong>High Priority:</strong> ${stats.highPriority}</p>
+                            <p><strong>Overdue:</strong> ${stats.overdue}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+    </script>
+}

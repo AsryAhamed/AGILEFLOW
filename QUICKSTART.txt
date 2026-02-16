@@ -1,0 +1,215 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                    AGILEFLOW - QUICK START                         ║
+║                    Lite Version (No Database)                      ║
+╚════════════════════════════════════════════════════════════════════╝
+
+🚀 GET STARTED IN 60 SECONDS
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: Open Terminal/Command Prompt
+────────────────────────────────────────────────────────────────────
+cd AgileFlow
+
+STEP 2: Run Application
+────────────────────────────────────────────────────────────────────
+dotnet run
+
+STEP 3: Open Browser
+────────────────────────────────────────────────────────────────────
+Navigate to: https://localhost:5001
+
+STEP 4: Login with Demo Account
+────────────────────────────────────────────────────────────────────
+Email: admin@agileflow.com
+Password: admin123
+
+═══════════════════════════════════════════════════════════════════
+
+📋 DEMO ACCOUNTS
+═══════════════════════════════════════════════════════════════════
+
+ADMIN
+├─ Email: admin@agileflow.com
+├─ Password: admin123
+└─ Access: Full system access, analytics, user management
+
+PROJECT MANAGER
+├─ Email: manager@agileflow.com
+├─ Password: manager123
+└─ Access: Manage projects, sprints, tasks
+
+TEAM MEMBER
+├─ Email: team@agileflow.com
+├─ Password: team123
+└─ Access: View and update assigned tasks
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 WHAT TO TRY FIRST
+═══════════════════════════════════════════════════════════════════
+
+1. Dashboard (/Dashboard/Index)
+   → View role-based analytics and charts
+
+2. Kanban Board (/Task/Kanban)
+   → Drag tasks between To Do, In Progress, Done
+
+3. Create Project (/Project/Create)
+   → Try creating a new project
+
+4. Manage Tasks (/Task/Index)
+   → View all tasks in a table
+
+5. Sprint Planning (/Sprint/Index)
+   → See active sprints and progress
+
+═══════════════════════════════════════════════════════════════════
+
+📁 PROJECT STRUCTURE
+═══════════════════════════════════════════════════════════════════
+
+AgileFlow/
+├── Controllers/          → MVC Controllers (routing)
+├── Views/               → Razor pages (HTML templates)
+├── wwwroot/
+│   ├── js/             → JavaScript services
+│   └── css/            → Custom styles
+├── Program.cs          → App entry point
+└── README.md           → Full documentation
+
+═══════════════════════════════════════════════════════════════════
+
+💾 DATA STORAGE
+═══════════════════════════════════════════════════════════════════
+
+✓ All data stored in browser LocalStorage
+✓ No database required
+✓ Data persists between sessions
+✓ Browser-specific (not synced across devices)
+
+RESET DATA:
+Open browser console (F12) and run:
+→ localStorage.clear(); location.reload();
+
+═══════════════════════════════════════════════════════════════════
+
+🛠️ COMMON COMMANDS
+═══════════════════════════════════════════════════════════════════
+
+Run Application:
+→ dotnet run
+
+Run on Different Port:
+→ dotnet run --urls="http://localhost:3000"
+
+Build for Production:
+→ dotnet publish -c Release
+
+Clean Project:
+→ dotnet clean
+
+═══════════════════════════════════════════════════════════════════
+
+🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Problem: Port already in use
+Solution: dotnet run --urls="https://localhost:5555"
+
+Problem: App won't start
+Solution: dotnet clean && dotnet build && dotnet run
+
+Problem: No data showing
+Solution: Clear localStorage and refresh
+
+Problem: Charts not rendering
+Solution: Check browser console for JavaScript errors
+
+═══════════════════════════════════════════════════════════════════
+
+✨ KEY FEATURES
+═══════════════════════════════════════════════════════════════════
+
+✓ Role-Based Authentication
+✓ Project Management
+✓ Sprint Planning
+✓ Task Tracking
+✓ Kanban Board (Drag & Drop)
+✓ Real-Time Charts (Chart.js)
+✓ Dashboard Analytics
+✓ Responsive Design
+
+═══════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════
+
+README.md           → Complete user guide
+SETUP_GUIDE.md      → Detailed setup instructions  
+PROJECT_OVERVIEW.md → Technical architecture
+QUICKSTART.txt      → This file
+
+═══════════════════════════════════════════════════════════════════
+
+🌐 TECH STACK
+═══════════════════════════════════════════════════════════════════
+
+Backend:  ASP.NET Core 8 MVC
+Frontend: Bootstrap 5, Vanilla JavaScript
+Charts:   Chart.js 4.4
+Icons:    Font Awesome 6
+Storage:  Browser LocalStorage (JSON)
+
+═══════════════════════════════════════════════════════════════════
+
+⚡ KEYBOARD SHORTCUTS
+═══════════════════════════════════════════════════════════════════
+
+F12           → Open browser developer tools
+Ctrl+Shift+I  → Open browser console (inspect localStorage)
+Ctrl+C        → Stop the application (in terminal)
+Ctrl+R        → Refresh browser
+
+═══════════════════════════════════════════════════════════════════
+
+💡 PRO TIPS
+═══════════════════════════════════════════════════════════════════
+
+1. Use browser DevTools (F12) to inspect localStorage data
+2. Test different roles by logging in with different accounts
+3. Data is browser-specific - try different browsers
+4. Export localStorage data for backup before clearing
+5. Use Ctrl+Shift+I to see JavaScript console logs
+
+═══════════════════════════════════════════════════════════════════
+
+🎯 NEXT STEPS
+═══════════════════════════════════════════════════════════════════
+
+1. Explore the Dashboard
+2. Create your first project
+3. Add team members (register new users)
+4. Create a sprint
+5. Add tasks to the sprint
+6. Use the Kanban board to move tasks
+
+═══════════════════════════════════════════════════════════════════
+
+❓ NEED HELP?
+═══════════════════════════════════════════════════════════════════
+
+1. Read README.md for detailed documentation
+2. Check PROJECT_OVERVIEW.md for technical details
+3. Review SETUP_GUIDE.md for installation help
+4. Open browser console to see JavaScript errors
+5. Ensure .NET 8 SDK is installed (dotnet --version)
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 HAPPY PROJECT MANAGING!
+═══════════════════════════════════════════════════════════════════
+
+AgileFlow - Built with ASP.NET Core 8, Bootstrap 5, and JavaScript
+No database required - Perfect for demos and learning!
+
+═══════════════════════════════════════════════════════════════════

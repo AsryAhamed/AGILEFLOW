@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Export Reports";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Export Data</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">Export your data in various formats</p>
+                
+                <div class="d-grid gap-3">
+                    <button class="btn btn-primary btn-lg" onclick="exportJSON()">
+                        <i class="fas fa-file-code"></i> Export as JSON
+                    </button>
+                    <button class="btn btn-success btn-lg" onclick="exportCSV()">
+                        <i class="fas fa-file-csv"></i> Export Tasks as CSV
+                    </button>
+                    <button class="btn btn-warning btn-lg" onclick="backupData()">
+                        <i class="fas fa-download"></i> Backup All Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        AuthService.protectPage();
+
+        function exportJSON() {
+            const data = {
+                projects: ProjectService.getAllProjects(),
+                sprints: SprintService.getAllSprints(),
+                tasks: TaskService.getAllTasks()
+            };
+
+            const json = JSON.stringify(data, null, 2);
+            downloadFile('agileflow-export.json', json, 'application/json');
+        }
+
+        function exportCSV() {
+            const tasks = TaskService.getAllTasks();
+            let csv = 'Title,Description,Status,Priority,Due Date\n';
+            
+            tasks.forEach(task => {
+                csv += `"${task.title}","${task.description}","${task.status}","${task.priority}","${task.dueDate || ''}"\n`;
+            });
+
+            downloadFile('tasks-export.csv', csv, 'text/csv');
+        }
+
+        function backupData() {
+            const backup = {
+                users: StorageService.get(STORAGE_KEYS.USERS),
+                projects: StorageService.get(STORAGE_KEYS.PROJECTS),
+                sprints: StorageService.get(STORAGE_KEYS.SPRINTS),
+                tasks: StorageService.get(STORAGE_KEYS.TASKS),
+                exportDate: new Date().toISOString()
+            };
+
+            const json = JSON.stringify(backup, null, 2);
+            downloadFile('agileflow-backup.json', json, 'application/json');
+        }
+
+        function downloadFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            alert('File downloaded successfully!');
+        }
+    </script>
+}

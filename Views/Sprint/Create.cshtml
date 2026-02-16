@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Create Sprint";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Create New Sprint</h3>
+            </div>
+            <div class="card-body">
+                <form id="createSprintForm">
+                    <div class="form-group">
+                        <label class="form-label">Sprint Name</label>
+                        <input type="text" class="form-control" id="sprintName" required placeholder="e.g., Sprint 1 - Foundation">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Project</label>
+                        <select class="form-control form-select" id="sprintProject" required>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Sprint Goal</label>
+                        <textarea class="form-control" id="sprintGoal" rows="3" placeholder="What should be accomplished in this sprint?"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="sprintStartDate" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="sprintEndDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-control form-select" id="sprintStatus">
+                            <option value="Planned">Planned</option>
+                            <option value="Active" selected>Active</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="/Sprint/Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Create Sprint</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        AuthService.protectPage();
+
+        // Load projects
+        function loadProjects() {
+            const projects = ProjectService.getAllProjects();
+            const projectSelect = document.getElementById('sprintProject');
+            
+            projectSelect.innerHTML = projects.map(p => 
+                `<option value="${p.id}">${p.name}</option>`
+            ).join('');
+        }
+
+        document.getElementById('createSprintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const sprintData = {
+                name: document.getElementById('sprintName').value,
+                projectId: document.getElementById('sprintProject').value,
+                goal: document.getElementById('sprintGoal').value,
+                startDate: document.getElementById('sprintStartDate').value,
+                endDate: document.getElementById('sprintEndDate').value,
+                status: document.getElementById('sprintStatus').value
+            };
+
+            const result = SprintService.createSprint(sprintData);
+
+            if (result.success) {
+                alert('Sprint created successfully!');
+                window.location.href = '/Sprint/Index';
+            } else {
+                alert('Error: ' + result.message);
+            }
+        });
+
+        // Set default dates (2 weeks sprint)
+        const today = new Date();
+        const twoWeeksLater = new Date(today);
+        twoWeeksLater.setDate(today.getDate() + 14);
+        
+        document.getElementById('sprintStartDate').value = today.toISOString().split('T')[0];
+        document.getElementById('sprintEndDate').value = twoWeeksLater.toISOString().split('T')[0];
+
+        loadProjects();
+    </script>
+}

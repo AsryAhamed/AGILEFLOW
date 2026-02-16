@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Kanban Board";
+}
+
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <div class="form-group mb-0">
+                <select class="form-control form-select" id="projectFilter" onchange="filterByProject(this.value)">
+                    <option value="">All Projects</option>
+                </select>
+            </div>
+            <div class="form-group mb-0">
+                <select class="form-control form-select" id="sprintFilter" onchange="filterBySprint(this.value)">
+                    <option value="">All Sprints</option>
+                </select>
+            </div>
+            <div class="form-group mb-0">
+                <input type="text" class="form-control" id="searchInput" placeholder="Search tasks..." 
+                       oninput="searchTasks(this.value)" style="min-width: 250px;">
+            </div>
+        </div>
+        <a href="/Task/Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Task
+        </a>
+    </div>
+</div>
+
+<div class="kanban-board">
+    <!-- To Do Column -->
+    <div class="kanban-column">
+        <div class="kanban-header">
+            <div class="kanban-title">
+                <i class="fas fa-circle-dot" style="color: #3b82f6;"></i>
+                To Do
+                <span class="kanban-count" id="todoCount">0</span>
+            </div>
+        </div>
+        <div class="kanban-tasks" id="kanbanToDo" data-status="To Do">
+            <!-- Tasks will be loaded here -->
+        </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="kanban-column">
+        <div class="kanban-header">
+            <div class="kanban-title">
+                <i class="fas fa-spinner" style="color: #f59e0b;"></i>
+                In Progress
+                <span class="kanban-count" id="inProgressCount">0</span>
+            </div>
+        </div>
+        <div class="kanban-tasks" id="kanbanInProgress" data-status="In Progress">
+            <!-- Tasks will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="kanban-column">
+        <div class="kanban-header">
+            <div class="kanban-title">
+                <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                Done
+                <span class="kanban-count" id="doneCount">0</span>
+            </div>
+        </div>
+        <div class="kanban-tasks" id="kanbanDone" data-status="Done">
+            <!-- Tasks will be loaded here -->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/kanban.js"></script>
+    <script>
+        // Protect page
+        AuthService.protectPage();
+
+        // Load filters
+        function loadFilters() {
+            const projects = ProjectService.getAllProjects();
+            const sprints = SprintService.getAllSprints();
+
+            const projectFilter = document.getElementById('projectFilter');
+            projectFilter.innerHTML = '<option value="">All Projects</option>' +
+                projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+            const sprintFilter = document.getElementById('sprintFilter');
+            sprintFilter.innerHTML = '<option value="">All Sprints</option>' +
+                sprints.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+        }
+
+        function filterByProject(projectId) {
+            KanbanBoard.filterByProject(projectId);
+        }
+
+        function filterBySprint(sprintId) {
+            KanbanBoard.filterBySprint(sprintId);
+        }
+
+        function searchTasks(query) {
+            KanbanBoard.searchTasks(query);
+        }
+
+        // Initialize
+        loadFilters();
+        KanbanBoard.init();
+    </script>
+}

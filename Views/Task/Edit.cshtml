@@ -1,0 +1,190 @@
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Edit Task</h3>
+            </div>
+            <div class="card-body">
+                <form id="editTaskForm">
+                    <input type="hidden" id="taskId">
+                    
+                    <div class="form-group">
+                        <label class="form-label">Task Title</label>
+                        <input type="text" class="form-control" id="taskTitle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="taskDescription" rows="3"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Project</label>
+                                <select class="form-control form-select" id="taskProject" required>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Sprint</label>
+                                <select class="form-control form-select" id="taskSprint">
+                                    <option value="">No Sprint</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-control form-select" id="taskStatus">
+                                    <option value="To Do">To Do</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Done">Done</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Priority</label>
+                                <select class="form-control form-select" id="taskPriority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="form-label">Story Points</label>
+                                <input type="number" class="form-control" id="taskStoryPoints" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Assignee</label>
+                                <select class="form-control form-select" id="taskAssignee">
+                                    <option value="">Unassigned</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Due Date</label>
+                                <input type="date" class="form-control" id="taskDueDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a href="/Task/Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Task</button>
+                        <button type="button" class="btn btn-danger" onclick="deleteTask()">Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        AuthService.protectPage();
+
+        // Get task ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const taskId = urlParams.get('id');
+
+        if (!taskId) {
+            alert('Task not found');
+            window.location.href = '/Task/Index';
+        }
+
+        // Load task data
+        const task = TaskService.getTaskById(taskId);
+        if (!task) {
+            alert('Task not found');
+            window.location.href = '/Task/Index';
+        }
+
+        // Load form data
+        function loadFormData() {
+            const projects = ProjectService.getAllProjects();
+            const sprints = SprintService.getAllSprints();
+            const users = AuthService.getAllUsers();
+
+            document.getElementById('taskProject').innerHTML = 
+                projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+            document.getElementById('taskSprint').innerHTML = 
+                '<option value="">No Sprint</option>' +
+                sprints.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+            document.getElementById('taskAssignee').innerHTML = 
+                '<option value="">Unassigned</option>' +
+                users.map(u => `<option value="${u.id}">${u.firstName} ${u.lastName}</option>`).join('');
+        }
+
+        // Fill form with task data
+        document.getElementById('taskId').value = task.id;
+        document.getElementById('taskTitle').value = task.title;
+        document.getElementById('taskDescription').value = task.description || '';
+        document.getElementById('taskProject').value = task.projectId;
+        document.getElementById('taskSprint').value = task.sprintId || '';
+        document.getElementById('taskStatus').value = task.status;
+        document.getElementById('taskPriority').value = task.priority;
+        document.getElementById('taskStoryPoints').value = task.storyPoints || 0;
+        document.getElementById('taskAssignee').value = task.assigneeId || '';
+        document.getElementById('taskDueDate').value = task.dueDate || '';
+
+        // Handle form submission
+        document.getElementById('editTaskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const updates = {
+                title: document.getElementById('taskTitle').value,
+                description: document.getElementById('taskDescription').value,
+                projectId: document.getElementById('taskProject').value,
+                sprintId: document.getElementById('taskSprint').value || null,
+                status: document.getElementById('taskStatus').value,
+                priority: document.getElementById('taskPriority').value,
+                storyPoints: parseInt(document.getElementById('taskStoryPoints').value) || 0,
+                assigneeId: document.getElementById('taskAssignee').value || null,
+                dueDate: document.getElementById('taskDueDate').value || null
+            };
+
+            const result = TaskService.updateTask(taskId, updates);
+
+            if (result.success) {
+                alert('Task updated successfully!');
+                window.location.href = '/Task/Kanban';
+            } else {
+                alert('Error: ' + result.message);
+            }
+        });
+
+        function deleteTask() {
+            if (confirm('Are you sure you want to delete this task?')) {
+                const result = TaskService.deleteTask(taskId);
+                if (result.success) {
+                    alert('Task deleted successfully!');
+                    window.location.href = '/Task/Kanban';
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            }
+        }
+
+        loadFormData();
+    </script>
+}
